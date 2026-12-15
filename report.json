@@ -1,0 +1,192 @@
+{
+  "config": "{\"version\": \"5.53\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU02\", \"version\": \"5.53\", \"type\": 2}}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Executive Overview",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1,
+          "width": 180,
+          "height": 75,
+          "config": "{\"name\": \"slicer_year\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 15, \"z\": 1, \"width\": 180, \"height\": 75, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.year\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}}}]}}}"
+        },
+        {
+          "x": 210,
+          "y": 15,
+          "z": 2,
+          "width": 220,
+          "height": 75,
+          "config": "{\"name\": \"slicer_hotel\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 210, \"y\": 15, \"z\": 2, \"width\": 220, \"height\": 75, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_hotel.hotel_name\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hotel'\"}}}}}]}}}"
+        },
+        {
+          "x": 440,
+          "y": 15,
+          "z": 3,
+          "width": 250,
+          "height": 75,
+          "config": "{\"name\": \"slicer_seg\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 15, \"z\": 3, \"width\": 250, \"height\": 75, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_channel.market_segment\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Market Segment'\"}}}}}]}}}"
+        },
+        {
+          "x": 700,
+          "y": 15,
+          "z": 4,
+          "width": 240,
+          "height": 75,
+          "config": "{\"name\": \"slicer_dep\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 700, \"y\": 15, \"z\": 4, \"width\": 240, \"height\": 75, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.deposit_type\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Deposit Type'\"}}}}}]}}}"
+        },
+        {
+          "x": 950,
+          "y": 15,
+          "z": 5,
+          "width": 310,
+          "height": 75,
+          "config": "{\"name\": \"slicer_risk\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 15, \"z\": 5, \"width\": 310, \"height\": 75, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.risk_tier\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Risk Tier'\"}}}}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 105,
+          "z": 6,
+          "width": 240,
+          "height": 100,
+          "config": "{\"name\": \"card_total\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 105, \"z\": 6, \"width\": 240, \"height\": 100, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.Total Bookings\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total Bookings'\"}}}}}]}}}"
+        },
+        {
+          "x": 270,
+          "y": 105,
+          "z": 7,
+          "width": 240,
+          "height": 100,
+          "config": "{\"name\": \"card_cancel\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 270, \"y\": 105, \"z\": 7, \"width\": 240, \"height\": 100, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cancellation Rate %'\"}}}}}]}}}"
+        },
+        {
+          "x": 520,
+          "y": 105,
+          "z": 8,
+          "width": 250,
+          "height": 100,
+          "config": "{\"name\": \"card_loss\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 520, \"y\": 105, \"z\": 8, \"width\": 250, \"height\": 100, \"tabOrder\": 8}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.Revenue Lost to Cancellations\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue Lost'\"}}}}}]}}}"
+        },
+        {
+          "x": 780,
+          "y": 105,
+          "z": 9,
+          "width": 235,
+          "height": 100,
+          "config": "{\"name\": \"card_lead\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 780, \"y\": 105, \"z\": 9, \"width\": 235, \"height\": 100, \"tabOrder\": 9}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.Avg Lead Time (Days)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Lead Time (Days)'\"}}}}}]}}}"
+        },
+        {
+          "x": 1025,
+          "y": 105,
+          "z": 10,
+          "width": 235,
+          "height": 100,
+          "config": "{\"name\": \"card_adr\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1025, \"y\": 105, \"z\": 10, \"width\": 235, \"height\": 100, \"tabOrder\": 10}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_bookings.Average Daily Rate (ADR)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Daily Rate (ADR)'\"}}}}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 220,
+          "z": 11,
+          "width": 740,
+          "height": 480,
+          "config": "{\"name\": \"chart_monthly\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 220, \"z\": 11, \"width\": 740, \"height\": 480, \"tabOrder\": 11}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.year\"}, {\"queryRef\": \"dim_date.quarter\"}, {\"queryRef\": \"dim_date.month_name\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Total Bookings\"}], \"Y2\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly Bookings & Cancellation Rate (Drill-Down: Year -> Quarter -> Month)'\"}}}}}]}}}"
+        },
+        {
+          "x": 775,
+          "y": 220,
+          "z": 12,
+          "width": 485,
+          "height": 230,
+          "config": "{\"name\": \"chart_hotel_donut\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 775, \"y\": 220, \"z\": 12, \"width\": 485, \"height\": 230, \"tabOrder\": 12}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_hotel.hotel_name\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Canceled Bookings\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Canceled Bookings by Hotel'\"}}}}}]}}}"
+        },
+        {
+          "x": 775,
+          "y": 465,
+          "z": 13,
+          "width": 485,
+          "height": 235,
+          "config": "{\"name\": \"chart_channel_bar\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 775, \"y\": 465, \"z\": 13, \"width\": 485, \"height\": 235, \"tabOrder\": 13}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_channel.market_segment\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cancellation Rate by Market Segment'\"}}}}}]}}}"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Lead-Time & Channel",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1,
+          "width": 620,
+          "height": 330,
+          "config": "{\"name\": \"p2_lead_combo\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 1, \"width\": 620, \"height\": 330, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_bookings.lead_time_bucket\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Total Bookings\"}], \"Y2\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cancellation Rate & Volume by Lead-Time Bucket'\"}}}}}]}}}"
+        },
+        {
+          "x": 655,
+          "y": 20,
+          "z": 2,
+          "width": 605,
+          "height": 330,
+          "config": "{\"name\": \"p2_channel_loss\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 655, \"y\": 20, \"z\": 2, \"width\": 605, \"height\": 330, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_channel.channel_group\"}, {\"queryRef\": \"dim_channel.market_segment\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Revenue Lost to Cancellations\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Revenue Lost by Channel (Drill-Down)'\"}}}}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 365,
+          "z": 3,
+          "width": 1240,
+          "height": 335,
+          "config": "{\"name\": \"p2_matrix\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 365, \"z\": 3, \"width\": 1240, \"height\": 335, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_channel.market_segment\"}], \"Columns\": [{\"queryRef\": \"fact_bookings.lead_time_bucket\"}], \"Values\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}, {\"queryRef\": \"fact_bookings.Revenue Lost to Cancellations\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Market Segment x Lead-Time Bucket Matrix'\"}}}}}]}}}"
+        }
+      ],
+      "config": "{}"
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "High-Risk Profile",
+      "width": 1280,
+      "height": 720,
+      "displayOption": 1,
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 1,
+          "width": 610,
+          "height": 330,
+          "config": "{\"name\": \"p3_risk_bar\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 1, \"width\": 610, \"height\": 330, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_bookings.risk_tier\"}, {\"queryRef\": \"fact_bookings.lead_time_bucket\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cancellation Rate by Risk Tier (Drill-Down to Lead Time)'\"}}}}}]}}}"
+        },
+        {
+          "x": 645,
+          "y": 20,
+          "z": 2,
+          "width": 615,
+          "height": 330,
+          "config": "{\"name\": \"p3_special_req\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 645, \"y\": 20, \"z\": 2, \"width\": 615, \"height\": 330, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_bookings.total_of_special_requests\"}], \"Y\": [{\"queryRef\": \"fact_bookings.Cancellation Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Cancellation Rate by Special Requests Count'\"}}}}}]}}}"
+        },
+        {
+          "x": 20,
+          "y": 365,
+          "z": 3,
+          "width": 1240,
+          "height": 335,
+          "config": "{\"name\": \"p3_country_table\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 365, \"z\": 3, \"width\": 1240, \"height\": 335, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_customer.country\"}, {\"queryRef\": \"fact_bookings.Total Bookings\"}, {\"queryRef\": \"fact_bookings.Canceled Bookings\"}, {\"queryRef\": \"fact_bookings.Cancellation Rate %\"}, {\"queryRef\": \"fact_bookings.Revenue Lost to Cancellations\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Country Cancellation & Revenue Loss Breakdown'\"}}}}}]}}}"
+        }
+      ],
+      "config": "{}"
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "dim_hotel",
+        "columns": [
+          {
+            "name": "hotel_id",
+            "dataType": "int64",
+            "sourceColumn": "hotel_id"
+          },
+          {
+            "name": "hotel_name",
+            "dataType": "string",
+            "sourceColumn": "hotel_name"
+          },
+          {
+            "name": "hotel_category",
+            "dataType": "string",
+            "sourceColumn": "hotel_category"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_hotel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\acer\\\\OneDrive\\\\study\\\\project\\\\jasika projct\\\\data\\\\star_schema\\\\dim_hotel.csv\"),[Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"hotel_id\", Int64.Type}, {\"hotel_name\", type text}, {\"hotel_category\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "isKey": false
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year"
+          },
+          {
+            "name": "quarter",
+            "dataType": "string",
+            "sourceColumn": "quarter"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sortByColumn": "month_num"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month"
+          },
+          {
+            "name": "week_number",
+            "dataType": "int64",
+            "sourceColumn": "week_number"
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "string",
+            "sourceColumn": "day_of_week"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\acer\\\\OneDrive\\\\study\\\\project\\\\jasika projct\\\\data\\\\star_schema\\\\dim_date.csv\"),[Delimiter=\",\", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date_key\", Int64.Type}, {\"full_date\", type date}, {\"year\", Int64.Type}, {\"quarter\", type text}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"year_month\", type text}, {\"week_number\", Int64.Type}, {\"day_of_month\", Int64.Type}, {\"day_of_week\", type text}, {\"is_weekend\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "year"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "quarter"
+              },
+              {
+                "name": "Month",
+                "ordinal": 2,
+                "column": "month_name"
+              },
+              {
+                "name": "Date",
+                "ordinal": 3,
+                "column": "full_date"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dim_channel",
+        "columns": [
+          {
+            "name": "channel_id",
+            "dataType": "int64",
+            "sourceColumn": "channel_id"
+          },
+          {
+            "name": "market_segment",
+            "dataType": "string",
+            "sourceColumn": "market_segment"
+          },
+          {
+            "name": "distribution_channel",
+            "dataType": "string",
+            "sourceColumn": "distribution_channel"
+          },
+          {
+            "name": "channel_group",
+            "dataType": "string",
+            "sourceColumn": "channel_group"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_channel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\acer\\\\OneDrive\\\\study\\\\project\\\\jasika projct\\\\data\\\\star_schema\\\\dim_channel.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"channel_id\", Int64.Type}, {\"market_segment\", type text}, {\"distribution_channel\", type text}, {\"channel_group\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Channel Hierarchy",
+            "levels": [
+              {
+                "name": "Channel Group",
+                "ordinal": 0,
+                "column": "channel_group"
+              },
+              {
+                "name": "Market Segment",
+                "ordinal": 1,
+                "column": "market_segment"
+              },
+              {
+                "name": "Distribution Channel",
+                "ordinal": 2,
+                "column": "distribution_channel"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "columns": [
+          {
+            "name": "customer_profile_id",
+            "dataType": "int64",
+            "sourceColumn": "customer_profile_id"
+          },
+          {
+            "name": "customer_type",
+            "dataType": "string",
+            "sourceColumn": "customer_type"
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country"
+          },
+          {
+            "name": "is_repeated_guest",
+            "dataType": "int64",
+            "sourceColumn": "is_repeated_guest"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\acer\\\\OneDrive\\\\study\\\\project\\\\jasika projct\\\\data\\\\star_schema\\\\dim_customer.csv\"),[Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"customer_profile_id\", Int64.Type}, {\"customer_type\", type text}, {\"country\", type text}, {\"is_repeated_guest\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_bookings",
+        "columns": [
+          {
+            "name": "booking_id",
+            "dataType": "int64",
+            "sourceColumn": "booking_id"
+          },
+          {
+            "name": "hotel_id",
+            "dataType": "int64",
+            "sourceColumn": "hotel_id"
+          },
+          {
+            "name": "arrival_date_key",
+            "dataType": "int64",
+            "sourceColumn": "arrival_date_key"
+          },
+          {
+            "name": "channel_id",
+            "dataType": "int64",
+            "sourceColumn": "channel_id"
+          },
+          {
+            "name": "customer_profile_id",
+            "dataType": "int64",
+            "sourceColumn": "customer_profile_id"
+          },
+          {
+            "name": "is_canceled",
+            "dataType": "int64",
+            "sourceColumn": "is_canceled"
+          },
+          {
+            "name": "lead_time",
+            "dataType": "int64",
+            "sourceColumn": "lead_time"
+          },
+          {
+            "name": "lead_time_bucket",
+            "dataType": "string",
+            "sourceColumn": "lead_time_bucket"
+          },
+          {
+            "name": "lead_time_log",
+            "dataType": "double",
+            "sourceColumn": "lead_time_log"
+          },
+          {
+            "name": "is_long_lead",
+            "dataType": "int64",
+            "sourceColumn": "is_long_lead"
+          },
+          {
+            "name": "stays_in_weekend_nights",
+            "dataType": "int64",
+            "sourceColumn": "stays_in_weekend_nights"
+          },
+          {
+            "name": "stays_in_week_nights",
+            "dataType": "int64",
+            "sourceColumn": "stays_in_week_nights"
+          },
+          {
+            "name": "total_nights",
+            "dataType": "int64",
+            "sourceColumn": "total_nights"
+          },
+          {
+            "name": "adults",
+            "dataType": "int64",
+            "sourceColumn": "adults"
+          },
+          {
+            "name": "children",
+            "dataType": "int64",
+            "sourceColumn": "children"
+          },
+          {
+            "name": "babies",
+            "dataType": "int64",
+            "sourceColumn": "babies"
+          },
+          {
+            "name": "total_guests",
+            "dataType": "int64",
+            "sourceColumn": "total_guests"
+          },
+          {
+            "name": "meal",
+            "dataType": "string",
+            "sourceColumn": "meal"
+          },
+          {
+            "name": "reserved_room_type",
+            "dataType": "string",
+            "sourceColumn": "reserved_room_type"
+          },
+          {
+            "name": "assigned_room_type",
+            "dataType": "string",
+            "sourceColumn": "assigned_room_type"
+          },
+          {
+            "name": "room_type_changed",
+            "dataType": "int64",
+            "sourceColumn": "room_type_changed"
+          },
+          {
+            "name": "booking_changes",
+            "dataType": "int64",
+            "sourceColumn": "booking_changes"
+          },
+          {
+            "name": "deposit_type",
+            "dataType": "string",
+            "sourceColumn": "deposit_type"
+          },
+          {
+            "name": "is_non_refund",
+            "dataType": "int64",
+            "sourceColumn": "is_non_refund"
+          },
+          {
+            "name": "agent_id",
+            "dataType": "int64",
+            "sourceColumn": "agent_id"
+          },
+          {
+            "name": "company_id",
+            "dataType": "int64",
+            "sourceColumn": "company_id"
+          },
+          {
+            "name": "days_in_waiting_list",
+            "dataType": "int64",
+            "sourceColumn": "days_in_waiting_list"
+          },
+          {
+            "name": "adr",
+            "dataType": "double",
+            "sourceColumn": "adr"
+          },
+          {
+            "name": "estimated_revenue",
+            "dataType": "double",
+            "sourceColumn": "estimated_revenue"
+          },
+          {
+            "name": "potential_revenue_loss",
+            "dataType": "double",
+            "sourceColumn": "potential_revenue_loss"
+          },
+          {
+            "name": "required_car_parking_spaces",
+            "dataType": "int64",
+            "sourceColumn": "required_car_parking_spaces"
+          },
+          {
+            "name": "total_of_special_requests",
+            "dataType": "int64",
+            "sourceColumn": "total_of_special_requests"
+          },
+          {
+            "name": "has_special_requests",
+            "dataType": "int64",
+            "sourceColumn": "has_special_requests"
+          },
+          {
+            "name": "previous_cancellations",
+            "dataType": "int64",
+            "sourceColumn": "previous_cancellations"
+          },
+          {
+            "name": "previous_bookings_not_canceled",
+            "dataType": "int64",
+            "sourceColumn": "previous_bookings_not_canceled"
+          },
+          {
+            "name": "prior_cancel_ratio",
+            "dataType": "double",
+            "sourceColumn": "prior_cancel_ratio"
+          },
+          {
+            "name": "booking_risk_score",
+            "dataType": "int64",
+            "sourceColumn": "booking_risk_score"
+          },
+          {
+            "name": "risk_tier",
+            "dataType": "string",
+            "sourceColumn": "risk_tier"
+          },
+          {
+            "name": "reservation_status",
+            "dataType": "string",
+            "sourceColumn": "reservation_status"
+          },
+          {
+            "name": "reservation_status_date",
+            "dataType": "dateTime",
+            "sourceColumn": "reservation_status_date"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_bookings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"c:\\\\Users\\\\acer\\\\OneDrive\\\\study\\\\project\\\\jasika projct\\\\data\\\\star_schema\\\\fact_bookings.csv\"),[Delimiter=\",\", Columns=40, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"booking_id\", Int64.Type}, {\"hotel_id\", Int64.Type}, {\"arrival_date_key\", Int64.Type}, {\"channel_id\", Int64.Type}, {\"customer_profile_id\", Int64.Type}, {\"is_canceled\", Int64.Type}, {\"lead_time\", Int64.Type}, {\"lead_time_bucket\", type text}, {\"lead_time_log\", type number}, {\"is_long_lead\", Int64.Type}, {\"stays_in_weekend_nights\", Int64.Type}, {\"stays_in_week_nights\", Int64.Type}, {\"total_nights\", Int64.Type}, {\"adults\", Int64.Type}, {\"children\", Int64.Type}, {\"babies\", Int64.Type}, {\"total_guests\", Int64.Type}, {\"meal\", type text}, {\"reserved_room_type\", type text}, {\"assigned_room_type\", type text}, {\"room_type_changed\", Int64.Type}, {\"booking_changes\", Int64.Type}, {\"deposit_type\", type text}, {\"is_non_refund\", Int64.Type}, {\"agent_id\", Int64.Type}, {\"company_id\", Int64.Type}, {\"days_in_waiting_list\", Int64.Type}, {\"adr\", type number}, {\"estimated_revenue\", type number}, {\"potential_revenue_loss\", type number}, {\"required_car_parking_spaces\", Int64.Type}, {\"total_of_special_requests\", Int64.Type}, {\"has_special_requests\", Int64.Type}, {\"previous_cancellations\", Int64.Type}, {\"previous_bookings_not_canceled\", Int64.Type}, {\"prior_cancel_ratio\", type number}, {\"booking_risk_score\", Int64.Type}, {\"risk_tier\", type text}, {\"reservation_status\", type text}, {\"reservation_status_date\", type date}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Bookings",
+            "expression": "COUNTROWS(fact_bookings)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Canceled Bookings",
+            "expression": "CALCULATE(COUNTROWS(fact_bookings), fact_bookings[is_canceled] = 1)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fulfilled Bookings",
+            "expression": "[Total Bookings] - [Canceled Bookings]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cancellation Rate %",
+            "expression": "DIVIDE([Canceled Bookings], [Total Bookings], 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Average Daily Rate (ADR)",
+            "expression": "AVERAGE(fact_bookings[adr])",
+            "formatString": "\u20ac#,0.00"
+          },
+          {
+            "name": "Gross Booked Revenue",
+            "expression": "SUM(fact_bookings[estimated_revenue])",
+            "formatString": "\u20ac#,0"
+          },
+          {
+            "name": "Revenue Lost to Cancellations",
+            "expression": "SUM(fact_bookings[potential_revenue_loss])",
+            "formatString": "\u20ac#,0"
+          },
+          {
+            "name": "Realized Revenue",
+            "expression": "[Gross Booked Revenue] - [Revenue Lost to Cancellations]",
+            "formatString": "\u20ac#,0"
+          },
+          {
+            "name": "Avg Lead Time (Days)",
+            "expression": "AVERAGE(fact_bookings[lead_time])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Avg Length of Stay (Nights)",
+            "expression": "AVERAGE(fact_bookings[total_nights])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Long-Lead Bookings (>90d)",
+            "expression": "CALCULATE(COUNTROWS(fact_bookings), fact_bookings[is_long_lead] = 1)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "High & Critical Risk Bookings",
+            "expression": "CALCULATE(COUNTROWS(fact_bookings), fact_bookings[risk_tier] IN {\"High Risk\", \"Critical Risk\"})",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Composite Risk Score",
+            "expression": "AVERAGE(fact_bookings[booking_risk_score])",
+            "formatString": "0.0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "fk_fact_hotel",
+        "fromTable": "fact_bookings",
+        "fromColumn": "hotel_id",
+        "toTable": "dim_hotel",
+        "toColumn": "hotel_id"
+      },
+      {
+        "name": "fk_fact_date",
+        "fromTable": "fact_bookings",
+        "fromColumn": "arrival_date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "fk_fact_channel",
+        "fromTable": "fact_bookings",
+        "fromColumn": "channel_id",
+        "toTable": "dim_channel",
+        "toColumn": "channel_id"
+      },
+      {
+        "name": "fk_fact_customer",
+        "fromTable": "fact_bookings",
+        "fromColumn": "customer_profile_id",
+        "toTable": "dim_customer",
+        "toColumn": "customer_profile_id"
+      }
+    ]
+  }
+}

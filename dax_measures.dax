@@ -1,0 +1,79 @@
+// ============================================================================
+// dax_measures.dax
+// Power BI DAX Measures for Hotel Booking & Cancellation Analysis
+// Table: fact_bookings (with dim_hotel, dim_date, dim_channel, dim_customer)
+// ============================================================================
+
+// --- Core Volume & Cancellation KPIs ---
+Total Bookings =
+COUNTROWS(fact_bookings)
+
+Canceled Bookings =
+CALCULATE(
+    COUNTROWS(fact_bookings),
+    fact_bookings[is_canceled] = 1
+)
+
+Fulfilled Bookings =
+[Total Bookings] - [Canceled Bookings]
+
+Cancellation Rate % =
+DIVIDE([Canceled Bookings], [Total Bookings], 0)
+
+// --- Revenue & Financial Impact KPIs ---
+Average Daily Rate (ADR) =
+AVERAGE(fact_bookings[adr])
+
+Gross Booked Revenue =
+SUM(fact_bookings[estimated_revenue])
+
+Revenue Lost to Cancellations =
+SUM(fact_bookings[potential_revenue_loss])
+
+Realized Revenue =
+[Gross Booked Revenue] - [Revenue Lost to Cancellations]
+
+Revenue Loss Share % =
+DIVIDE([Revenue Lost to Cancellations], [Gross Booked Revenue], 0)
+
+// --- Lead-Time & Stay Metrics ---
+Avg Lead Time (Days) =
+AVERAGE(fact_bookings[lead_time])
+
+Avg Length of Stay (Nights) =
+AVERAGE(fact_bookings[total_nights])
+
+Long-Lead Bookings (>90d) =
+CALCULATE(
+    COUNTROWS(fact_bookings),
+    fact_bookings[is_long_lead] = 1
+)
+
+Long-Lead Share % =
+DIVIDE([Long-Lead Bookings (>90d)], [Total Bookings], 0)
+
+// --- High-Risk Profile KPIs ---
+High & Critical Risk Bookings =
+CALCULATE(
+    COUNTROWS(fact_bookings),
+    fact_bookings[risk_tier] IN {"High Risk", "Critical Risk"}
+)
+
+High-Risk Cancellation Rate % =
+CALCULATE(
+    [Cancellation Rate %],
+    fact_bookings[risk_tier] IN {"High Risk", "Critical Risk"}
+)
+
+Avg Composite Risk Score =
+AVERAGE(fact_bookings[booking_risk_score])
+
+// --- Time-Intelligence / MoM Comparison ---
+Prev Month Cancellation Rate % =
+CALCULATE(
+    [Cancellation Rate %],
+    DATEADD(dim_date[full_date], -1, MONTH)
+)
+
+MoM Cancellation Rate Change (pp) =
+([Cancellation Rate %] - [Prev Month Cancellation Rate %]) * 100
