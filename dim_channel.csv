@@ -1,0 +1,27 @@
+channel_id,market_segment,distribution_channel,channel_group
+1,Aviation,Corporate,Aviation
+2,Aviation,TA/TO,Aviation
+3,Complementary,Corporate,Complementary
+4,Complementary,Direct,Complementary
+5,Complementary,TA/TO,Complementary
+6,Corporate,Corporate,Corporate
+7,Corporate,Direct,Corporate
+8,Corporate,TA/TO,Corporate
+9,Direct,Corporate,Direct
+10,Direct,Direct,Direct
+11,Direct,GDS,Direct
+12,Direct,TA/TO,Direct
+13,Direct,Unknown,Direct
+14,Groups,Corporate,Groups
+15,Groups,Direct,Groups
+16,Groups,TA/TO,Groups
+17,Offline TA/TO,Corporate,Travel Agency
+18,Offline TA/TO,Direct,Travel Agency
+19,Offline TA/TO,GDS,Travel Agency
+20,Offline TA/TO,TA/TO,Travel Agency
+21,Online TA,Corporate,Travel Agency
+22,Online TA,Direct,Travel Agency
+23,Online TA,GDS,Travel Agency
+24,Online TA,TA/TO,Travel Agency
+25,Online TA,Unknown,Travel Agency
+26,Unknown,Unknown,Unknown
