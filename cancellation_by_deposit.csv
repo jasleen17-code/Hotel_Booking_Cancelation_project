@@ -1,0 +1,4 @@
+deposit_type,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+Non Refund,1037,982,211.5,87.27,248331.3,237357.43,94.7
+No Deposit,85493,22977,78.6,107.46,34165236.8,11226895.38,26.88
+Refundable,107,26,145.4,79.93,32686.83,14390.17,24.3

@@ -1,0 +1,6 @@
+distribution_channel,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+Unknown,5,4,23.0,46.24,1171.0,607.5,80.0
+TA/TO,68650,21386,89.0,109.24,28568300.15,10357563.49,31.15
+GDS,178,36,20.4,122.35,43628.82,12849.46,20.22
+Direct,12803,1918,52.8,110.68,4999030.14,960350.52,14.98
+Corporate,5001,641,33.4,69.61,834124.82,147272.01,12.82

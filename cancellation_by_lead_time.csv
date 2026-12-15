@@ -1,0 +1,7 @@
+lead_time_bucket,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+0-7d (Last Minute),17855,1520,2.3,93.46,3533193.1,385212.81,8.51
+8-30d (Short-Term),16234,4139,17.8,111.32,5762630.06,1767350.55,25.5
+31-90d (Medium-Term),22633,7275,56.8,111.54,9568791.84,3305095.17,32.14
+91-180d (Long-Term),18190,6379,131.7,114.39,9423945.03,3462951.05,35.07
+181-365d (Very Long-Term),11164,4442,241.8,103.87,5992358.21,2505593.25,39.79
+365+d (Advance >1 Yr),561,230,434.4,81.07,165336.69,52440.15,41.0

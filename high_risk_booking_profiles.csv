@@ -1,0 +1,21 @@
+hotel,market_segment,lead_time_bucket,deposit_type,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+City Hotel,Groups,365+d (Advance >1 Yr),Non Refund,115,115,475.2,64.19,13241.97,13241.97,100.0
+City Hotel,Groups,181-365d (Very Long-Term),Non Refund,198,197,279.1,84.7,43126.5,42976.5,99.49
+City Hotel,Offline TA/TO,181-365d (Very Long-Term),Non Refund,100,99,260.3,96.15,26922.65,26561.4,99.0
+Resort Hotel,Online TA,181-365d (Very Long-Term),No Deposit,2335,1284,244.4,120.63,1850025.17,1080680.28,54.99
+City Hotel,Online TA,181-365d (Very Long-Term),No Deposit,3957,1971,233.5,112.84,1763897.51,930659.8,49.81
+Resort Hotel,Online TA,91-180d (Long-Term),No Deposit,3499,1627,131.5,126.81,2448688.82,1222402.99,46.5
+City Hotel,Online TA,91-180d (Long-Term),No Deposit,8254,3484,131.0,121.51,3706992.55,1631293.23,42.21
+City Hotel,Online TA,31-90d (Medium-Term),No Deposit,10801,4230,57.1,119.43,4294168.73,1784829.1,39.16
+Resort Hotel,Online TA,31-90d (Medium-Term),No Deposit,4384,1714,56.7,119.67,2349255.93,976395.04,39.1
+City Hotel,Online TA,8-30d (Short-Term),No Deposit,7134,2391,18.0,123.9,2667491.7,1038167.35,33.52
+Resort Hotel,Corporate,31-90d (Medium-Term),No Deposit,252,79,48.7,61.63,70623.55,32706.2,31.35
+Resort Hotel,Direct,181-365d (Very Long-Term),No Deposit,460,122,237.7,133.43,422283.46,97918.47,26.52
+City Hotel,Groups,181-365d (Very Long-Term),No Deposit,404,107,243.0,81.32,87996.65,20014.89,26.49
+Resort Hotel,Online TA,8-30d (Short-Term),No Deposit,3079,802,18.2,117.21,1239140.54,371356.37,26.05
+City Hotel,Offline TA/TO,365+d (Advance >1 Yr),No Deposit,143,35,435.1,99.98,38509.31,8624.16,24.48
+City Hotel,Direct,181-365d (Very Long-Term),No Deposit,313,75,232.2,113.83,128725.05,28857.42,23.96
+City Hotel,Direct,31-90d (Medium-Term),No Deposit,1111,240,57.1,124.28,468329.93,113590.64,21.6
+Resort Hotel,Groups,8-30d (Short-Term),No Deposit,221,46,15.8,60.9,42108.08,10893.14,20.81
+Resort Hotel,Groups,31-90d (Medium-Term),No Deposit,323,66,53.3,75.82,94862.88,17993.71,20.43
+Resort Hotel,Direct,91-180d (Long-Term),No Deposit,778,152,134.9,149.6,752112.39,145609.62,19.54

@@ -1,0 +1,3 @@
+hotel,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+City Hotel,53042,16021,78.0,111.66,18759633.36,6609055.63,30.2
+Resort Hotel,33595,7964,83.8,100.12,15686621.57,4869587.35,23.71

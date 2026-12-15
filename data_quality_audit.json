@@ -1,0 +1,52 @@
+{
+  "raw_rows": 119390,
+  "raw_columns": 32,
+  "raw_cancel_rate_pct": 37.04,
+  "missing_values": {
+    "children": 4,
+    "country": 488,
+    "agent": 16340,
+    "company": 112593
+  },
+  "exact_duplicate_rows": 31994,
+  "zero_night_stays": 715,
+  "zero_guest_bookings": 180,
+  "negative_adr_rows": 1,
+  "extreme_adr_gt_1000_rows": 1,
+  "max_adr_raw": 5400.0,
+  "min_adr_raw": -6.38,
+  "undefined_meal_rows": 1169,
+  "undefined_market_segment_rows": 2,
+  "undefined_dist_channel_rows": 5,
+  "cleaning_steps": [
+    {
+      "step": "Raw dataset",
+      "rows_remaining": 119390,
+      "rows_removed": 0
+    },
+    {
+      "step": "Remove exact duplicate rows",
+      "rows_remaining": 87396,
+      "rows_removed": 31994
+    },
+    {
+      "step": "Remove zero-guest bookings",
+      "rows_remaining": 87230,
+      "rows_removed": 166
+    },
+    {
+      "step": "Remove zero-night stays",
+      "rows_remaining": 86639,
+      "rows_removed": 591
+    },
+    {
+      "step": "Remove negative or extreme outlier ADR (<0 or >1000)",
+      "rows_remaining": 86637,
+      "rows_removed": 2
+    }
+  ],
+  "clean_rows": 86637,
+  "clean_cancel_rate_pct": 27.68,
+  "total_estimated_revenue": 34446254.93,
+  "total_potential_revenue_loss": 11478642.98
+}

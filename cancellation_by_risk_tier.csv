@@ -1,0 +1,5 @@
+risk_tier,total_bookings,canceled_bookings,avg_lead_time,avg_adr,estimated_revenue,revenue_loss,cancel_rate_pct
+Low Risk,29519,3422,15.3,101.6,8474975.62,1290983.57,11.59
+Medium Risk,47734,14645,100.4,110.02,21533159.35,7162580.49,30.68
+High Risk,8380,4933,175.2,113.39,4186068.5,2777390.23,58.87
+Critical Risk,1004,985,242.2,84.92,252051.46,247688.69,98.11
